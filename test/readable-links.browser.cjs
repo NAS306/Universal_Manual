@@ -70,7 +70,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
   assert.equal(await page.locator('#global-content .editable-reference-token').count(),1,'atomic reference is preserved in edit mode');
   await page.locator('#mode-toggle').click();
   await setLayout('body');
-  for(const theme of ['modern','oldAndFaithful','boringAndCliche','matrix','pixel']){
+  for(const theme of require('../lib/theme-catalog').loadThemeCatalog(path.join(__dirname,'../src')).map(theme=>theme.id)){
    await openSettings();await page.locator('#settings-theme input[value="'+theme+'"]').check();await page.locator('#settings-close').click();
    assert.equal(await content.locator('a.manual-url').count(),6,theme);
    assert.equal(await content.locator('a.manual-url').first().evaluate(el=>getComputedStyle(el).textDecorationLine.includes('underline')),true);

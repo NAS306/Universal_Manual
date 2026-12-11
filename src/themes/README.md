@@ -15,7 +15,7 @@
 }
 ```
 
-3. v4.7 폴더에서 node build.js를 실행합니다. 설정의 라디오, 코드명, 허용 ID, CSS 포함은 자동 생성됩니다. 배포 파일은 Universal_Manual_v4.7.html 하나입니다. body.html·29-theme.js·build.js의 테마별 목록을 따로 수정하지 않습니다.
+3. 프로젝트 폴더에서 node build.js를 실행합니다. 설정의 라디오, 코드명, 허용 ID, CSS 포함은 자동 생성됩니다. 배포 파일은 index.html 하나입니다. body.html·29-theme.js·build.js의 테마별 목록을 따로 수정하지 않습니다.
 
 id는 저장값이므로 출시 후 유지합니다. 이름만 바꿀 때는 label을 바꾸고, 구형 저장값을 지원할 때는 aliases 배열에 추가합니다. 기본 테마 modern은 첫 항목을 유지합니다. styles 경로는 src 기준이며 순서대로 합칩니다. 누락 파일, 중복 ID/별칭, 필드 오타는 빌드에서 오류로 알려 줍니다.
 
@@ -48,7 +48,7 @@ pixel.js는 반복 띠, matrix.js는 문자 비의 실제 예제입니다. 테�
 - 화면 규칙은 @media screen과 html[data-theme="yourTheme"] 안에 한정합니다. 인쇄·다른 테마로 새지 않도록 합니다.
 - 공통 변수는 --canvas, --surface, --ink, --muted, --line, --accent, --accent-soft, --radius, --shadow입니다. 필요한 컴포넌트 색상은 테마 CSS에서 덮어씁니다. 배치와 기능 DOM을 복제하지 않습니다.
 - 장식 DOM에는 aria-hidden/inert/pointer-events:none을 적용하고 검색·복사·편집 본문 밖에 둡니다. 정리 방법이 없는 무한 타이머는 사용하지 않습니다.
-- 외부 CDN에 의존하지 않습니다. 새 폰트/이미지를 추가한다면 단일 HTML에 포함하는 빌드 처리와 라이선스도 함께 검토합니다. 현재 픽셀 폰트의 포함 처리는 build.js의 readStyle과 assets/fonts/에 있습니다.
+- 외부 CDN에 의존하지 않습니다. CSS의 로컬 이미지·글꼴 URL은 lib/style-assets.js에서 자동으로 Base64로 포함합니다. 파일은 src/ 안에 두고 CSS 기준 상대 경로를 사용합니다. 외부 URL과 src/ 밖 경로는 빌드에서 거부합니다. 에셋의 출처와 고지도 함께 보관합니다. 예제는 styles/themes/minecraft.css와 assets/minecraft/README.md에 있습니다.
 - 수정 전 파일명_BU.확장자로 백업합니다. 빌드는 이전 배포 HTML도 _BU로 백업합니다.
 
 ## 확인

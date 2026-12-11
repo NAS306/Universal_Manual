@@ -1,0 +1,175 @@
+/* Windows 95-inspired system chrome. CSS only; shared DOM, editing, layout,
+   storage and motion preferences remain owned by the common modules. */
+@media screen {
+  html[data-theme="windows95"] {
+    --canvas:#008080;--surface:#c0c0c0;--ink:#000;--muted:#444;
+    --line:#808080;--accent:#000080;--accent-soft:#d4d0c8;--radius:0px;
+    --shadow:1px 1px 0 #000;--w95-font:"MS Sans Serif",Tahoma,"굴림",Gulim,Arial,sans-serif;
+    --w95-raised:inset 1px 1px 0 #fff,inset -1px -1px 0 #808080;
+    --w95-sunken:inset 1px 1px 0 #000,inset -1px -1px 0 #dfdfdf;
+    color-scheme:light;
+  }
+  html[data-theme="windows95"] body {background:#008080;color:#000;font-family:var(--w95-font);}
+  html[data-theme="windows95"] ::selection {background:#000080;color:#fff;}
+  html[data-theme="windows95"] :is(button,input,select,textarea) {font-family:var(--w95-font);border-radius:0;}
+  html[data-theme="windows95"] :is(h2,h3,.brand-title,.brand-subtitle,.accordion-header) {letter-spacing:0;}
+  html[data-theme="windows95"] :is(button,input,select,textarea,[tabindex],[contenteditable="true"]):focus-visible {
+    outline:1px dotted var(--w95-focus,#000);outline-offset:-4px;
+  }
+
+  /* Classic controls keep their dimensions while the bevel reverses on press. */
+  html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term),
+  html[data-theme="windows95"] body .global-tab {
+    background:var(--w95-button-bg,#c0c0c0);color:var(--w95-button-color,#000);
+    border:1px solid;border-color:#fff #000 #000 #fff;border-image:none;border-radius:0;
+    box-shadow:inset 1px 1px 0 #dfdfdf,inset -1px -1px 0 #808080;
+    text-shadow:none;font-weight:400;transition:none;opacity:1;
+  }
+  html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):hover,
+  html[data-theme="windows95"] body .global-tab:hover {opacity:1;filter:none;}
+  html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):active,
+  html[data-theme="windows95"] body .global-tab:active {
+    border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px 0 #000;
+    transform:translateY(1px);
+  }
+  html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):focus-visible {
+    outline:1px dotted #000;outline-offset:-5px;
+  }
+  html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):disabled {
+    color:#808080;text-shadow:1px 1px #fff;cursor:not-allowed;transform:none;
+    border-color:#fff #000 #000 #fff;box-shadow:var(--w95-raised);
+  }
+  html[data-theme="windows95"] :is(.btn-delete,.danger-button,.table-delete-btn) {--w95-button-color:#800000;}
+  html[data-theme="windows95"] body :is(#mode-toggle,.mobile-section-nav button)[aria-pressed="true"]:not(.accordion-toggle):not(.dictionary-term) {
+    background:#dfdfdf;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #000;
+  }
+  html[data-theme="windows95"] body :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea,#manual-search-input,#storage-key-select) {
+    background:#fff;color:#000;border:1px solid;border-color:#808080 #fff #fff #808080;
+    border-radius:0;box-shadow:var(--w95-sunken);caret-color:#000;
+  }
+  html[data-theme="windows95"] input::placeholder {color:#777;}
+  html[data-theme="windows95"] :is(input[type="radio"],input[type="checkbox"]) {accent-color:#000080;}
+
+  /* The app toolbar and blue captions reuse the existing functional controls. */
+  html[data-theme="windows95"] .app-header {
+    min-height:68px;padding:7px 12px;gap:12px;background:#c0c0c0;
+    border-bottom:2px solid #808080;box-shadow:inset 0 1px #fff;
+  }
+  html[data-theme="windows95"] .app-brand {gap:8px;padding:5px 8px;background:#000080;color:white;}
+  html[data-theme="windows95"] .brand-symbol {
+    width:30px;height:30px;flex-basis:30px;background:#c0c0c0;color:#000080;
+    border:1px solid;border-color:#fff #000 #000 #fff;border-radius:0;box-shadow:var(--w95-raised);
+  }
+  html[data-theme="windows95"] .brand-symbol svg {width:20px;height:20px;}
+  html[data-theme="windows95"] .brand-title {color:#fff;font-size:.93rem;font-weight:700;}
+  html[data-theme="windows95"] .brand-subtitle {color:#ddd;font-size:.65rem;}
+  html[data-theme="windows95"] .version-badge {background:#c0c0c0;color:#000;border:0;border-radius:0;font-weight:400;}
+  html[data-theme="windows95"] .app-header > .manual-search {margin:0 12px;}
+  html[data-theme="windows95"] #manual-search-input {padding:8px 10px;}
+  html[data-theme="windows95"] #manual-search-count {
+    padding:2px 6px;background:#c0c0c0;color:#333;border:1px solid;
+    border-color:#808080 #fff #fff #808080;font-size:.72rem;min-height:20px;
+  }
+  html[data-theme="windows95"] .main-layout,
+  html[data-theme="windows95"] body.edit-mode .main-layout {padding:18px 18px 22px;gap:18px;}
+  html[data-theme="windows95"] :is(.global-manual,.accordion-container,#dictionary-panel) {
+    background:#c0c0c0;border:2px solid;border-color:#fff #000 #000 #fff;border-radius:0;
+    box-shadow:var(--w95-raised);
+  }
+  html[data-theme="windows95"] .global-manual {padding:4px 10px 10px;}
+  html[data-theme="windows95"] .manual-title-row {margin:0 -6px 12px;}
+  html[data-theme="windows95"] :is(#manual-name,#manual-name-secondary) {
+    padding:5px 8px;background:#000080;color:#fff;font-size:.95rem;line-height:1.5;
+    font-weight:700;border:1px solid #000080;border-radius:0;
+  }
+  html[data-theme="windows95"] :is(#manual-name,#manual-name-secondary)[contenteditable="true"] {background:#000080;color:#fff;border:1px dotted #fff;}
+  html[data-theme="windows95"] .global-tabs {gap:3px;min-height:30px;margin-bottom:8px;padding:0 0 5px;border-color:#808080;}
+  html[data-theme="windows95"] body .global-tab {padding:6px 10px;}
+  html[data-theme="windows95"] body .global-tab.active {
+    background:#dfdfdf;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #808080;
+    font-weight:700;
+  }
+  html[data-theme="windows95"] body .global-tab-close {padding:0;line-height:12px;font-size:12px;}
+  html[data-theme="windows95"] :is(#global-content,#global-content-secondary,pre) {
+    background:#fff;color:#000;border:1px solid;border-color:#808080 #fff #fff #808080;
+    border-radius:0;box-shadow:var(--w95-sunken);line-height:1.8;
+  }
+  html[data-theme="windows95"] body.edit-mode :is(#global-content,#global-content-secondary,pre[contenteditable="true"]) {background:#ffffe1;border-color:#808080 #fff #fff #808080;}
+  html[data-theme="windows95"] .accordion-item {border-color:#808080;}
+  html[data-theme="windows95"] .accordion-header {
+    background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #808080 #808080 #fff;
+    border-radius:0;box-shadow:var(--w95-raised);font-weight:400;transition:none;
+  }
+  html[data-theme="windows95"] .accordion-header:hover {background:#d4d0c8;}
+  html[data-theme="windows95"] .accordion-header.active {background:#000080;color:#fff;--w95-focus:#fff;}
+  html[data-theme="windows95"] .accordion-header.active:hover {background:#000080;}
+  html[data-theme="windows95"] .accordion-header::after {
+    content:'+';width:11px;height:11px;border:1px solid #808080;background:#fff;color:#000;
+    font:11px/9px Tahoma,sans-serif;text-align:center;transform:none;
+  }
+  html[data-theme="windows95"] .accordion-header.active::after {content:'−';transform:none;}
+  html[data-theme="windows95"] .accordion-header:has(> .accordion-toggle:active) {box-shadow:inset 1px 1px #808080;}
+  html[data-theme="windows95"] :is(.accordion-toggle,.accordion-toggle:hover,.accordion-toggle:active) {
+    padding:0;border:0;border-image:none;border-radius:0;background:transparent;color:inherit;
+    box-shadow:none;transform:none;font:inherit;
+  }
+  html[data-theme="windows95"] .accordion-content {background:#c0c0c0;}
+  html[data-theme="windows95"] .accordion-level > .accordion-item {border-radius:0;}
+  html[data-theme="windows95"] .accordion-level {border-left-style:dotted;}
+  html[data-theme="windows95"] body.edit-mode .accordion-level {border-left-color:#808080;}
+  html[data-theme="windows95"] body.edit-mode .accordion-level > .accordion-item {border-color:#808080;background:#c0c0c0;}
+  html[data-theme="windows95"] .level-add-row {background:#c0c0c0;border-color:#808080;border-radius:0;}
+  html[data-theme="windows95"] .level-add-context {color:#333;}
+  html[data-theme="windows95"] .manual-table {background:#fff;color:#000;}
+  html[data-theme="windows95"] .manual-table td {border-color:#808080;}
+  html[data-theme="windows95"] .manual-table td[contenteditable="true"] {background:#ffffe1;}
+  html[data-theme="windows95"] .manual-table td.cell-selected {box-shadow:inset 0 0 0 2px #000080;}
+  html[data-theme="windows95"] mark.search-highlight {background:#ffff00;color:#000;border-radius:0;}
+  html[data-theme="windows95"] .accordion-header.search-current {box-shadow:inset 0 0 0 2px #ffff00;}
+  html[data-theme="windows95"] .reference-missing {color:#800000;}
+  html[data-theme="windows95"] a.manual-url {color:#0000ff;}
+  html[data-theme="windows95"] :is(.dictionary-term,.dictionary-term:hover,.dictionary-term:active) {
+    padding:0;border:0;border-image:none;background:transparent;color:#0000a0;
+    font:inherit;box-shadow:none;transform:none;
+  }
+  html[data-theme="windows95"] .dictionary-term:hover {background:#e0e0ff;}
+  html[data-theme="windows95"] #dictionary-panel {padding:6px 12px 12px;}
+  html[data-theme="windows95"] .dictionary-toolbar {padding-bottom:6px;border-bottom:1px solid #808080;}
+  html[data-theme="windows95"] #dictionary-title {padding:5px 8px;background:#000080;color:#fff;font-size:1rem;}
+  html[data-theme="windows95"] :is(.layout-resizer::before,#dictionary-resizer::after) {background:#c0c0c0;border-radius:0;box-shadow:1px 0 #fff,-1px 0 #808080;}
+
+  /* Control Panel-style groups and dialogs; native radios and checkboxes stay native. */
+  html[data-theme="windows95"] :is(#buttons-wrapper,.app-settings,.reference-autocomplete,.editor-context-menu,.markdown-selection-menu,.backup-import-dialog) {
+    padding:4px;background:#c0c0c0;color:#000;border:2px solid;
+    border-color:#fff #000 #000 #fff;border-radius:0;box-shadow:var(--w95-raised);
+  }
+  html[data-theme="windows95"] #buttons-wrapper {padding:8px;}
+  html[data-theme="windows95"] .app-settings::backdrop {background:#0005;}
+  html[data-theme="windows95"] .settings-header,
+  html[data-theme="windows95"] .backup-import-header {padding:5px 6px;background:#000080;color:#fff;border:0;}
+  html[data-theme="windows95"] .settings-header h2,
+  html[data-theme="windows95"] .backup-import-header h3 {color:#fff;font-size:.95rem;font-weight:700;}
+  html[data-theme="windows95"] .settings-header button {font:bold 15px/18px Tahoma,sans-serif;padding:0 5px;}
+  html[data-theme="windows95"] .settings-body {padding:18px;}
+  html[data-theme="windows95"] .settings-body h3 {color:#000;font-size:.85rem;}
+  html[data-theme="windows95"] :is(.settings-field,.settings-option,.storage-panel) {
+    background:#c0c0c0;border:1px solid #808080;border-radius:0;box-shadow:1px 1px 0 #fff;
+  }
+  html[data-theme="windows95"] .theme-options .theme-option {background:transparent;border:1px solid transparent;border-radius:0;padding:6px;}
+  html[data-theme="windows95"] .theme-option:has(input:checked) {border-color:#808080;background:#dfdfdf;}
+  html[data-theme="windows95"] :is(.theme-code,.settings-option-description,.storage-panel label,#active-storage-key,.editor-context-menu-title) {color:#444;}
+  html[data-theme="windows95"] .theme-font-license pre {max-height:200px;overflow:auto;}
+  html[data-theme="windows95"] .reference-autocomplete button.active {--w95-button-bg:#000080;--w95-button-color:#fff;}
+  html[data-theme="windows95"] .backup-import-controls,
+  html[data-theme="windows95"] .backup-import-footer {background:#c0c0c0;border-color:#808080;}
+  html[data-theme="windows95"] :is(.color-blue) {--w95-button-color:#000080;}
+  html[data-theme="windows95"] :is(.color-red) {--w95-button-color:#800000;}
+  html[data-theme="windows95"] :is(.color-green) {--w95-button-color:#006000;}
+  html[data-theme="windows95"] :is(.global-manual,.content-area,#dictionary-body,.settings-body) {scrollbar-color:#c0c0c0 #dfdfdf;}
+
+  @media(max-width:1024px) {
+    html[data-theme="windows95"] body .app-brand {padding:0;background:transparent;}
+    html[data-theme="windows95"] body #manual-search-count {min-height:1.3em;}
+    html[data-theme="windows95"] body .global-manual {padding-top:5px;}
+  }
+}

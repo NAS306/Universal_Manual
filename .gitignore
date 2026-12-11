@@ -13,4 +13,6 @@ test-output/
 .test-artifacts/
 playwright-report/
 preview-*.png
+/output/
+/debug.log
 Universal_Manual_v*.html

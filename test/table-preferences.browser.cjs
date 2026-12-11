@@ -74,7 +74,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:1,x:260-i*25,y}]});
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await page.waitForFunction(()=>document.querySelector('#main-accordion > .accordion-item .manual-table-wrap').scrollLeft>20);
-    for(const theme of ['modern','oldAndFaithful','boringAndCliche','matrix','pixel']){
+    for(const theme of require('../lib/theme-catalog').loadThemeCatalog(path.join(__dirname,'../src')).map(theme=>theme.id)){
       await openSettings();await page.locator('#settings-theme input[value="'+theme+'"]').check();await page.locator('#settings-close').click();
       await checkWidths();
     }
@@ -99,6 +99,6 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     await page.emulateMedia({media:'print'});
     assert.equal(await tables.first().evaluate(el=>getComputedStyle(el).minWidth),'0px','print does not force a screen minimum');
     assert.deepEqual(errors,[]);
-    console.log('PASS: default and persistence, 2/4/6 columns, merged cells, image aspect and size, table-only native horizontal scroll, five themes, editing and column add, reference/dictionary paths, wide layout, print, offline HTML');
+    console.log('PASS: default and persistence, 2/4/6 columns, merged cells, image aspect and size, table-only native horizontal scroll, all registered themes, editing and column add, reference/dictionary paths, wide layout, print, offline HTML');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

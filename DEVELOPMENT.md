@@ -1,10 +1,57 @@
-# Universal Manual v4.7
+# Universal Manual v4.8
+
+## 도시의 새벽 테마
+
+설정에서 `도시의 새벽 · cityDawn`을 선택합니다. 차가운 밝은 회색 바탕,
+흑연색 상단 바, 흰색 문서, 스틸 블루 강조와 얇은 구분선을 사용합니다.
+작은 모서리 곡률과 평면 버튼을 적용하고 열린 항목은 파란 세로선과
+은은한 청회색 면으로 구분합니다. 편집 상태도 같은 색 체계를 유지합니다.
+
+전용 모듈은 `src/styles/themes/city-dawn.css` 하나이며
+`src/themes/catalog.json` 등록을 통해 `node build.js`에 자동 포함됩니다.
+이미지·외부 글꼴·전용 JavaScript는 없습니다. 브라우저 검증은
+`node test/panel-layout.browser.cjs`, `node test/mobile-workspace.browser.cjs`,
+`node test/table-preferences.browser.cjs`, `node test/readable-links.browser.cjs`로
+카탈로그의 모든 테마를 확인합니다. 미리보기는 `output/theme-preview/`에 있습니다.
+
+## 윈도우 95 테마
+
+설정에서 `윈도우 95 · windows95`를 선택합니다. 청록색 데스크톱 바탕,
+남색 제목 표시줄, 회색 입체 버튼, 흰색 안쪽 입력창, 점선 포커스와
+눌림 상태를 적용합니다. 문서 제목·아코디언·설정창·사전에도 같은 스타일을
+사용하며 본문 편집과 검색은 공통 기능을 그대로 사용합니다.
+
+전용 모듈은 `src/styles/themes/windows95.css` 하나입니다.
+`src/themes/catalog.json`에 등록되어 기존 `node build.js`로 함께 빌드됩니다.
+별도 이미지·글꼴 다운로드나 JavaScript는 필요하지 않습니다.
+검증과 화면 미리보기 생성: `node test/windows95-theme.browser.cjs`.
+
+## v4.8 마인크래프트 테마
+
+설정에서 `마인크래프트 · minecraft`를 선택합니다. 기존 테마 설정은 그대로
+유지하며 새 테마를 기본값으로 강제하지 않습니다. Mojang 공개 샘플의
+16×16 잔디·흙·돌·조약돌 텍스처와 클래식 버튼의 기본/호버/눌림 스킨을
+사용합니다. 출처와 버전은 `src/assets/minecraft/README.md`에 있습니다.
+
+- `src/styles/themes/minecraft.css`: 화면 전용 테마. 버튼 9분할 스킨과 픽셀 확대,
+  인벤토리 스타일 설정창, 밝은 본문, 모바일 스타일을 담당합니다.
+- `src/themes/catalog.json`: `minecraft` 등록. 전용 JS는 없습니다.
+- `lib/style-assets.js`: CSS 기준 로컬 이미지·글꼴 URL을 Base64로 포함합니다.
+  새 테마 에셋은 `src/` 안에 두면 별도 테마별 빌드 분기 없이 포함됩니다.
+- `build.js`: `node build.js`로 `index.html` 하나를 생성합니다.
+  임시 파일을 작성한 뒤 기존 HTML을 `_BU`로 백업하고 교체합니다.
+
+검증: `node --test test/style-assets.test.js test/theme.test.js test/theme-catalog.test.js`
+및 `node test/minecraft-theme.browser.cjs`. 브라우저 검증에는 Playwright가
+필요합니다. 기존 브라우저 통합 검증의 테마 목록도 카탈로그에서 가져옵니다.
+
+---
 
 브라우저에서 실행하는 오프라인 단일 HTML 매뉴얼입니다. 전역 매뉴얼, 계층형 본문, 공통 내용을 재사용하는 참조, 용어 설명을 여는 사전을 제공합니다. 기존 매뉴얼 및 백업 호환성을 유지합니다.
 
 개발은 역할별 모듈에서 진행하고, 배포할 때 build.js가 index.html 하나로 통합합니다. 사용자는 배포 HTML만 열면 됩니다. Node.js는 개발·빌드·테스트에만 필요합니다.
 
-주요 기능: 본문·참조 내용 검색, 본문 편집과 최대 50단계 되돌리기, 표·이미지, 사전 자동 연결과 Tab 자동완성, 독립 스크롤, 사전 네 배치, 읽기 설정, 다섯 가지 테마, JSON 백업 및 선택 불러오기입니다. 자료는 브라우저에 저장되며 JSON 백업으로 다른 환경에 옮깁니다.
+주요 기능: 본문·참조 내용 검색, 본문 편집과 최대 50단계 되돌리기, 표·이미지, 사전 자동 연결과 Tab 자동완성, 독립 스크롤, 사전 네 배치, 읽기 설정, 테마 선택, JSON 백업 및 선택 불러오기입니다. 자료는 브라우저에 저장되며 JSON 백업으로 다른 환경에 옮깁니다.
 
 테마 추가 절차와 복사용 템플릿은 [테마 개발 안내](src/themes/README.md)를 참고하십시오.
 
@@ -223,7 +270,7 @@ v4.4/src/styles/main.css의 크림색 배경, 파란 단계별 아코디언 헤�
 src/styles/themes/oldAndFaithful.css는 화면 매체와 html[data-theme="oldAndFaithful"] 안에서만 적용됩니다. build.js가 기존 CSS 뒤에 합칩니다. 4.4의 전체 CSS나 JS를 복사하지 않으며, 당시 페이지 스크롤/고정 메뉴 위치는 가져오지 않습니다. 현재 헤더 검색, 독립 스크롤, 사전 네 모드, 글자 크기, 편집/자동완성/되돌리기/백업 구조 및 인쇄는 공통 구현을 유지합니다. 새 DOM/외부 에셋/폰트는 추가하지 않습니다.
 
 ### 테마 코드명과 관공서 테마
-테마의 정식 ID/저장값은 기본 modern, 클래식 oldAndFaithful, 픽셀비트 pixel, 관공서 boringAndCliche, 매트릭스 matrix입니다. 29-theme.js는 이전 default/pixelbeat 저장값을 modern/pixel로 정규화하므로 기존 사용자 선택은 유지됩니다. 변경한 테마는 정식 ID로 저장하며 매뉴얼/JSON 백업 데이터는 변경하지 않습니다. 픽셀비트 CSS 파일명은 pixelbeat.css를 유지하고 선택자/동작 조건은 data-theme="pixel"을 사용합니다.
+테마의 정식 ID/저장값은 기본 modern, 클래식 oldAndFaithful, 픽셀비트 pixel, 관공서 boringAndCliche, 매트릭스 matrix, 마인크래프트 minecraft, 윈도우 95 windows95, 도시의 새벽 cityDawn입니다. 29-theme.js는 이전 default/pixelbeat 저장값을 modern/pixel로 정규화하므로 기존 사용자 선택은 유지됩니다. 변경한 테마는 정식 ID로 저장하며 매뉴얼/JSON 백업 데이터는 변경하지 않습니다. 픽셀비트 CSS 파일명은 pixelbeat.css를 유지하고 선택자/동작 조건은 data-theme="pixel"을 사용합니다.
 
 설정의 테마 선택은 fieldset/legend와 네이티브 radio입니다. 테마명 옆의 small.theme-code를 작고 흐리게 표시합니다. 라디오 그룹에서 방향키/Space로 선택하고, 설정을 열면 현재 선택에 포커스를 둡니다. 사용자 정의 드롭다운이나 숨겨진 select는 두지 않습니다. 96-settings.js의 Tab 순환은 선택된 radio만 포함합니다.
 

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const {loadThemeCatalog} = require('./lib/theme-catalog');
+const {inlineStyleAssets} = require('./lib/style-assets');
 
 const rootDir = __dirname;
 const srcDir = path.join(rootDir, 'src');
@@ -46,12 +47,9 @@ function readUtf8(relativePath) {
   return fs.readFileSync(path.join(srcDir, relativePath), 'utf8');
 }
 
-// Bundle the pinned font locally so the distributable remains a single offline HTML.
+// Embed local theme textures and fonts; no asset downloads at runtime.
 function readStyle(fileName) {
-  const source = readUtf8(fileName);
-  if (fileName !== 'styles/themes/pixelbeat-font.css') return source;
-  const font = fs.readFileSync(path.join(srcDir,'assets/fonts/neodgm.woff2'));
-  return source.replace('url("../../assets/fonts/neodgm.woff2")',()=> 'url("data:font/woff2;base64,'+font.toString('base64')+'")');
+  return inlineStyleAssets(readUtf8(fileName), fileName, srcDir);
 }
 function escapeHtml(source) {
   return source.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -105,8 +103,14 @@ function build() {
     .replace('{{BODY}}', () => body.replace(/\r\n/g, '\n').replace(/\n$/, ''))
     .replace('{{SCRIPT}}', () => scripts.replace(/\n$/, ''));
 
-  backupExistingOutput();
-  fs.writeFileSync(outFile, output, 'utf8');
+  const temporaryFile = outFile + '.tmp';
+  try {
+    fs.writeFileSync(temporaryFile, output, 'utf8');
+    backupExistingOutput();
+    fs.renameSync(temporaryFile, outFile);
+  } finally {
+    if (fs.existsSync(temporaryFile)) fs.unlinkSync(temporaryFile);
+  }
   console.log(`Built ${path.relative(rootDir, outFile)} from ${scriptFiles.length} JS modules.`);
 }
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="김태영 2026-07-14">
-  <title>통합 지식 체계 v4.7</title>
+  <title>통합 지식 체계 v4.8</title>
   <style>
     strong {font-weight:750; color:#184d59;}
     em {color:#51666f;}
@@ -944,6 +944,512 @@
     @media (max-width:700px) {html[data-theme="matrix"] .matrix-rain-stream:nth-child(even) {display:none;}}
   }
 
+  /* Minecraft: (c) Mojang AB. All rights reserved. Textures from
+     https://github.com/Mojang/bedrock-samples/tree/8f675ac1018d3c170a8cc1027421275c7867ad2b
+     Subject to https://www.minecraft.net/en-us/eula ; source and notice in
+     src/assets/minecraft/README.md. Local URLs become Base64 in build.js.
+     All rules are screen-only and scoped; no theme-specific behavior or timers. */
+  @media screen {
+    html[data-theme="minecraft"] {
+      --canvas:#35271c;--surface:#c6c6c6;--ink:#252525;--muted:#4b4b4b;
+      --line:#555;--accent:#436b26;--accent-soft:#d3dfb6;--radius:0px;
+      --shadow:4px 4px 0 #0008;color-scheme:light;
+      --mc-dirt:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAADRSURBVDjLdZKxDUIxDES9Disg0VHRI4HECClpGAD9DdiF6UAX6aL37+cXVhLbOfvOru/78fu0S7fX9dht5rufDqu4z9JFiUzQe1mW4TMg74rJymiuwjerMYd5JbTW2nCwm6SSXQwABxXQZ3InoAqlr9xWVnKr1Ib3IWJylHhMoOKk6bMyOcfnbmb+DpBOnm45PzM23YPknrxJpXI85Gxg+0nFWtWMFytodKTAMfdNTGeC7Jm7WlGQPW/njXCmMdvQyiQqTP5ZaAOQO2CR9ubvAn/2hSirp9qLQAAAAABJRU5ErkJggg==");
+      --mc-stone:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAACeSURBVDjLhVNBEgAxBPNcD3DvEzy5e2LSNLoHw5gSIrXM3GhrrR0ROyI6dvcjh2YVYAE/KnP3blZvDVEQiZGnxj0BrlCe8zhtmWFnRivPPGGNMaIyXql8Zp4TMArG4xWwOyO81usGrAFF4LRin1HxoIqV6MzdLyHxSiyw44xqtNfYvK4pgtSfYCmXt+kTTcxj7prgJaaJSPtTn+IEwT555HfDK6eqhQAAAABJRU5ErkJggg==");
+      --mc-cobble:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAADQSURBVDjLbZLRDYUwDAMzIxswAG+NxyTdgPlAqXTVYfFRUNzESVzX7zjufd/vMcY827bNGOy6rvk//+fE+m+snNhAnybp2IngkHTjF0EH/fdEFBpPkmJcgIyNQ8Y6TVb9cQJjE0MIzuGu+qIJUgePDGZNlgapsHf3SjQx3oTlZFhzb69FDndlNtTOYkitCdqVi1N5T0R3rzpFzKLsQqFF5SWWBk7wnt7dL4JLlwZOTk3SiRZ5WTk9byt/vczLynZWWver2L6ZIqZlv0jcNV/sAQPDfdDsTz2nAAAAAElFTkSuQmCC");
+      --mc-grass-side:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABX0lEQVQ4y3VSSUuDQQydXyN48OhCse4LVg+KFhcUaxXrMqJiFbwoIvKBIBQFexFcEHexrlAQix68+KOeJJCPNG0PmWSyvJdkxqXfYtj46MPaaw9mrxpZlp86MXlaC//Qhq2vIY4v3LUgdR3F/G0zps7r0Z+pwtJjO9z6ey8n7ufHsJMbwO7LIEaj1Zi7aULyooGBjn6mkSkkmISKKZ/AFu9b4Q4+J7jg5M9j5jLCDHRfyXWxpg63C3EcfieR/U2xbzhbg8RZHduODu89X0hWn7tDm4Q6IE3tkt6MR8IY2e7Yx9ggnd8b54D4dLIQSW4IIEnk1GC6UIOJTUKEjg7tDIKgKEHi2tZEzibrTnQ35fwMYJ1aS8u2WMecXYrdshU7itOMdmYBFr8eRXblys2lGejp9Aj6mfkjWacFqSTSVdEIJOmRjpLFyRiyF/1azibpDev5LVEJgP0DsqRK7y8E/2kQKqQTbHIJAAAAAElFTkSuQmCC");
+      --mc-grass-top:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACC0lEQVQ4Tz2TVU9DQRCF96cAFaDUsEBCgru7By0t7k5wlwcCCQ8k/NZhv0MuD7e93Z2ZI3Pqeo9ilvuptt7DmLWtR/V07xVbUzZsnTtFNnyZsL6TEuvYKrK2jULr2Cy08Ye01UzmWZe/d33HJSocuU5avy8cOItbcy6i75aViAZNPKVt/D4tEMCoZ1jnth8wepvSpMZM2FpXo0Jo95fd+8V6YDh8lbSJx7RNv5apsW6uQCBzHxXmamcLrHUtKoow6DmICZ2BvMOgZSUqEO6RBzIyqHGjN0kVMJ3vqZdSm34rEwveF74qrXYmX4g0TT2XWtNSWPfyALT+07jVe1robF6OyDS8GTyPizLvNABAnZp3/+Q5pg2dJ2zsPiXN0KYQSdDHF4agF0bcwySQ4/igYOgiIW0MacyEbOwupWYKA/NgRz0bC7bjmAZVECa9PlAopAlms+/lOmeloGM46yQfsHcgcDn/WSFT2DGe0IRxINPIAyLaGQoTgBzoTGMQPjAMNjLJI2W/q6x+PiTdeEMjJv57gE5p9BEmVFxwBiKhCrIBs4bFkNDRTwYw2rFniqDDAWsNtDYshHSmYVt/aSWVMIUVfY5GYkoiKaRI/wd/Tu5xHCnUIJffSFC0feD0X+AQrQFF0kZIaMRpgsSDoRgZrBwWDqokj6loZv9sIRiAmUt+ONmgGX/ICvWY/wvwT+3Zk5nu/AAAAABJRU5ErkJggg==");
+      --mc-button:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAOklEQVQI123IsQ2AIBAAwMOw/yJWJoDNV7+DJk6DnbHgyitx7NNPb6HCc91fnpk2C8uso4WRiYKJ4gWh5w9qLR1gJAAAAABJRU5ErkJggg==");
+      --mc-button-hover:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAM0lEQVQI12Pcs3H1fwYksHXLHgYWBgYGhi9v38IF9588w8DEgAVgFWTZtmUPw76TZ1AEAbpWDuVYiVaBAAAAAElFTkSuQmCC");
+      --mc-button-pressed:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAALElEQVQI12PUUNf6z4AEvOxsGVhgDBjw8HZiYGLAArAKsnja2TJ4eDuhCAIAabsFfijmsfUAAAAASUVORK5CYII=");
+      --mc-font:"NeoDunggeunmo","Malgun Gothic",monospace;
+    }
+    html[data-theme="minecraft"] body {
+      background-color:#35271c;background-image:linear-gradient(#0006,#0006),var(--mc-dirt);
+      background-size:auto,64px 64px;image-rendering:pixelated;
+      font-family:var(--mc-font);font-synthesis:none;
+    }
+    html[data-theme="minecraft"] ::selection {background:#8bb34f;color:#111;}
+    html[data-theme="minecraft"] :is(button,input,select,textarea) {font-family:var(--mc-font);border-radius:0;}
+    html[data-theme="minecraft"] :is(h2,h3,.brand-title,.accordion-header,.settings-option-title) {letter-spacing:0;font-weight:400;}
+    html[data-theme="minecraft"] :is(button,input,select,textarea,[tabindex],[contenteditable="true"]):focus-visible {outline:2px solid #fff;outline-offset:2px;}
+    html[data-theme="minecraft"] :is(pre,#global-content,#global-content-secondary,.manual-table,[contenteditable="true"]) {image-rendering:auto;}
+
+    /* The original five-pixel nine-slice skin keeps corners square at every size.
+       1px border + 1px bevel on the source are enlarged to two CSS pixels each. */
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term),
+    html[data-theme="minecraft"] body .global-tab {
+      border:4px solid #151515;border-image:var(--mc-button) 2 fill / 4px / 0 stretch;
+      border-radius:0;background:#777;background-clip:padding-box;
+      color:#fff;text-shadow:2px 2px 0 #333;box-shadow:none;image-rendering:pixelated;
+      font-weight:400;transition:none;opacity:1;
+    }
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):hover,
+    html[data-theme="minecraft"] body .global-tab:hover {
+      border-image-source:var(--mc-button-hover);color:#ffffa0;opacity:1;filter:none;
+    }
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):active,
+    html[data-theme="minecraft"] body .global-tab:active {
+      border-image-source:var(--mc-button-pressed);transform:translateY(1px);
+      text-shadow:1px 1px 0 #222;box-shadow:none;
+    }
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):disabled {
+      border-image-source:var(--mc-button);filter:brightness(.65);color:#aaa;
+      text-shadow:1px 1px #444;transform:none;cursor:not-allowed;
+    }
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):is(.btn-delete,.danger-button,.table-delete-btn) {color:#ffb0a0;}
+    html[data-theme="minecraft"] body :is(.global-tab.active,#mode-toggle[aria-pressed="true"]) {color:#ffffa0;border-image-source:var(--mc-button-hover);}
+    html[data-theme="minecraft"] body :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea,#manual-search-input,#storage-key-select) {
+      background:#242424;color:#fff;border:2px solid #777;box-shadow:inset 2px 2px 0 #080808;
+      caret-color:#fff;border-radius:0;
+    }
+    html[data-theme="minecraft"] input::placeholder {color:#bbb;}
+    html[data-theme="minecraft"] :is(input[type="radio"],input[type="checkbox"]) {accent-color:#527d2b;}
+
+    /* Grass-over-dirt silhouette, with a real pixel block as the brand marker. */
+    html[data-theme="minecraft"] .app-header {
+      background-color:#60432b;background-image:linear-gradient(#0004,#0004),var(--mc-grass-side);
+      background-size:auto,80px 80px;border-bottom:4px solid #20170f;
+      color:white;box-shadow:0 3px 0 #0005;
+    }
+    html[data-theme="minecraft"] .brand-symbol {
+      width:40px;height:40px;flex-basis:40px;border:2px solid #22180e;border-radius:0;
+      background:var(--mc-grass-side) center / 100% 100%;box-shadow:3px 3px 0 #0006;
+    }
+    html[data-theme="minecraft"] .brand-symbol svg {visibility:hidden;}
+    html[data-theme="minecraft"] .brand-title {color:white;text-shadow:2px 2px #222;font-size:1.1rem;}
+    html[data-theme="minecraft"] .brand-subtitle {color:#f1e3c6;text-shadow:1px 1px #21170f;}
+    html[data-theme="minecraft"] .version-badge {background:#2229;color:#fff;border:1px solid #b5d281;border-radius:0;}
+    html[data-theme="minecraft"] #manual-search-count {color:#fff;text-shadow:1px 1px #21170f;}
+    html[data-theme="minecraft"] .main-layout,
+    html[data-theme="minecraft"] body.edit-mode .main-layout {padding:20px 24px 28px;gap:20px;}
+    html[data-theme="minecraft"] :is(.global-manual,.accordion-container,#dictionary-panel) {
+      background:#c6c6c6;border:3px solid #222;border-radius:0;
+      box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555,4px 4px 0 #0006;
+    }
+    html[data-theme="minecraft"] .global-manual {padding:16px;}
+    html[data-theme="minecraft"] .global-manual::before {
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background:var(--mc-grass-top) left top / 64px 64px;pointer-events:none;
+    }
+    html[data-theme="minecraft"] .manual-title-row {margin-bottom:12px;}
+    html[data-theme="minecraft"] .manual-title-row h2 {color:#313131;font-size:1.3rem;text-shadow:1px 1px #fff;}
+    html[data-theme="minecraft"] .global-tabs {gap:6px;border-color:#777;margin-bottom:12px;padding-bottom:10px;}
+    html[data-theme="minecraft"] body .global-tab {padding:6px 9px;}
+    html[data-theme="minecraft"] body .global-tab-close {width:20px;height:20px;padding:0;font-size:12px;line-height:12px;}
+    html[data-theme="minecraft"] :is(#global-content,#global-content-secondary,pre) {
+      border:2px solid #787878;border-radius:0;background:#f4f1e4;color:#28271f;
+      box-shadow:inset 2px 2px 0 #b9b6aa;line-height:1.85;
+    }
+    html[data-theme="minecraft"] :is(#manual-name,#manual-name-secondary)[contenteditable="true"],
+    html[data-theme="minecraft"] body.edit-mode :is(#global-content,#global-content-secondary,pre[contenteditable="true"]) {
+      background:#fff6cf;border-color:#8b6a22;
+    }
+    html[data-theme="minecraft"] .accordion-item {border-color:#292929;}
+    html[data-theme="minecraft"] .accordion-header {
+      background-color:#777;background-image:linear-gradient(#0003,#0003),var(--mc-stone);
+      background-size:auto,64px 64px;color:#fff;text-shadow:2px 2px #292929;
+      border:2px solid #282828;border-left-width:4px;
+      box-shadow:inset 2px 2px #ffffff60,inset -2px -2px #0006;
+      font-size:1rem;transition:none;
+    }
+    html[data-theme="minecraft"] .accordion-header:hover {background-image:linear-gradient(#ffffff12,#ffffff12),var(--mc-stone);color:#ffffa0;}
+    html[data-theme="minecraft"] .accordion-header.active {border-left-color:#8cbd4e;color:#ffffa0;}
+    html[data-theme="minecraft"] .accordion-header::after {border-color:#e3e3e3;filter:drop-shadow(1px 1px #333);}
+    html[data-theme="minecraft"] body :is(.accordion-toggle,.accordion-toggle:hover,.accordion-toggle:active) {
+      padding:0;border:0;border-image:none;background:transparent;color:inherit;
+      box-shadow:none;transform:none;font:inherit;text-shadow:inherit;filter:none;
+    }
+    html[data-theme="minecraft"] .accordion-header:has(> .accordion-toggle:active) {
+      box-shadow:inset 2px 2px #0006,inset -2px -2px #ffffff40;
+      background-image:linear-gradient(#0005,#0005),var(--mc-stone);
+    }
+    html[data-theme="minecraft"] .accordion-content {
+      background-color:#555;background-image:linear-gradient(#0007,#0007),var(--mc-cobble);background-size:auto,64px 64px;
+    }
+    html[data-theme="minecraft"] .accordion-level > .accordion-item,
+    html[data-theme="minecraft"] .level-add-row {border-radius:0;}
+    html[data-theme="minecraft"] body.edit-mode .accordion-level {border-left-color:#9cb76d;}
+    html[data-theme="minecraft"] body.edit-mode .accordion-level > .accordion-item {border-color:#333;background:#999;}
+    html[data-theme="minecraft"] .level-add-row {background:#c6c6c6;border-color:#555;}
+    html[data-theme="minecraft"] .level-add-context {color:#333;}
+    html[data-theme="minecraft"] .manual-table {background:#f4f1e4;color:#28271f;}
+    html[data-theme="minecraft"] .manual-table td {border:2px solid #777;}
+    html[data-theme="minecraft"] .manual-table td[contenteditable="true"] {background:#fff6cf;}
+    html[data-theme="minecraft"] .manual-table td.cell-selected {box-shadow:inset 0 0 0 2px #486f24;}
+    html[data-theme="minecraft"] mark.search-highlight {background:#f5dd58;color:#222;border-radius:0;}
+    html[data-theme="minecraft"] .accordion-header.search-current {box-shadow:inset 0 0 0 3px #f5dd58;}
+    html[data-theme="minecraft"] .reference-missing {color:#a12620;}
+    html[data-theme="minecraft"] a.manual-url {color:#255b9c;}
+    html[data-theme="minecraft"] body :is(.dictionary-term,.dictionary-term:hover,.dictionary-term:active) {
+      padding:0;border:0;border-image:none;background:transparent;color:#315c1f;
+      text-shadow:none;box-shadow:none;font:inherit;transform:none;filter:none;
+    }
+    html[data-theme="minecraft"] body .dictionary-term:hover {background:#dce8ba;}
+    html[data-theme="minecraft"] #dictionary-title {color:#303030;text-shadow:1px 1px #fff;font-family:var(--mc-font);}
+    html[data-theme="minecraft"] :is(.layout-resizer::before,#dictionary-resizer::after) {background:#8ca76b;border-radius:0;}
+
+    /* Inventory-style dialogs: neutral inset slots keep settings readable. */
+    html[data-theme="minecraft"] :is(#buttons-wrapper,.app-settings,.editor-context-menu,.markdown-selection-menu,.reference-autocomplete,.backup-import-dialog) {
+      background:#c6c6c6;color:#252525;border:3px solid #222;border-radius:0;
+      box-shadow:inset 2px 2px #fff,inset -2px -2px #555,4px 4px #0008;
+    }
+    html[data-theme="minecraft"] .app-settings::backdrop {background:#15110bcc;}
+    html[data-theme="minecraft"] .settings-header {
+      background-color:#646464;background-image:linear-gradient(#0004,#0004),var(--mc-stone);
+      background-size:auto,64px 64px;color:#fff;border-bottom:3px solid #222;text-shadow:2px 2px #222;
+    }
+    html[data-theme="minecraft"] .settings-header h2 {font-size:1.2rem;}
+    html[data-theme="minecraft"] .settings-body h3 {color:#333;}
+    html[data-theme="minecraft"] :is(.settings-field,.settings-option,.storage-panel,.theme-option) {
+      border:2px solid #777;border-radius:0;background:#b5b5b5;
+    }
+    html[data-theme="minecraft"] .theme-option:has(input:checked) {background:#d3dfb6;border-color:#4b682a;}
+    html[data-theme="minecraft"] :is(.theme-code,.settings-option-description,.storage-panel label,#active-storage-key,.editor-context-menu-title) {color:#383838;}
+    html[data-theme="minecraft"] .theme-font-license pre {max-height:200px;overflow:auto;}
+    html[data-theme="minecraft"] .backup-import-controls,
+    html[data-theme="minecraft"] .backup-import-footer {background:#b5b5b5;border-color:#777;}
+    html[data-theme="minecraft"] .reference-autocomplete button.active {border-image-source:var(--mc-button-hover);color:#ffffa0;}
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term).color-blue {color:#b8d8ff;}
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term).color-red {color:#ffb0a0;}
+    html[data-theme="minecraft"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term).color-green {color:#c6efa4;}
+    html[data-theme="minecraft"] :is(.global-manual,.content-area,#dictionary-body,.settings-body) {scrollbar-color:#777 #333;}
+
+    /* Mobile layout rules load last; restore only the skin on compact controls. */
+    @media(max-width:1024px) {
+      html[data-theme="minecraft"] body :is(.mobile-section-nav button,.mobile-search-toggle,#menu-toggle,#mode-toggle,.manual-search button):not(.accordion-toggle):not(.dictionary-term) {
+        border-width:1px;border-image:var(--mc-button) 2 fill / 3px / 0 stretch;background:#777;color:#fff;
+      }
+      html[data-theme="minecraft"] body :is(.mobile-section-nav button,.mobile-search-toggle,#menu-toggle,#mode-toggle,.manual-search button):hover {border-image-source:var(--mc-button-hover);color:#ffffa0;}
+      html[data-theme="minecraft"] body :is(.mobile-section-nav button,.mobile-search-toggle,#menu-toggle,#mode-toggle,.manual-search button):active {border-image-source:var(--mc-button-pressed);}
+      html[data-theme="minecraft"] body .mobile-section-nav button[aria-pressed="true"] {color:#ffffa0;}
+    }
+  }
+
+  /* Windows 95-inspired system chrome. CSS only; shared DOM, editing, layout,
+     storage and motion preferences remain owned by the common modules. */
+  @media screen {
+    html[data-theme="windows95"] {
+      --canvas:#008080;--surface:#c0c0c0;--ink:#000;--muted:#444;
+      --line:#808080;--accent:#000080;--accent-soft:#d4d0c8;--radius:0px;
+      --shadow:1px 1px 0 #000;--w95-font:"MS Sans Serif",Tahoma,"굴림",Gulim,Arial,sans-serif;
+      --w95-raised:inset 1px 1px 0 #fff,inset -1px -1px 0 #808080;
+      --w95-sunken:inset 1px 1px 0 #000,inset -1px -1px 0 #dfdfdf;
+      color-scheme:light;
+    }
+    html[data-theme="windows95"] body {background:#008080;color:#000;font-family:var(--w95-font);}
+    html[data-theme="windows95"] ::selection {background:#000080;color:#fff;}
+    html[data-theme="windows95"] :is(button,input,select,textarea) {font-family:var(--w95-font);border-radius:0;}
+    html[data-theme="windows95"] :is(h2,h3,.brand-title,.brand-subtitle,.accordion-header) {letter-spacing:0;}
+    html[data-theme="windows95"] :is(button,input,select,textarea,[tabindex],[contenteditable="true"]):focus-visible {
+      outline:1px dotted var(--w95-focus,#000);outline-offset:-4px;
+    }
+
+    /* Classic controls keep their dimensions while the bevel reverses on press. */
+    html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term),
+    html[data-theme="windows95"] body .global-tab {
+      background:var(--w95-button-bg,#c0c0c0);color:var(--w95-button-color,#000);
+      border:1px solid;border-color:#fff #000 #000 #fff;border-image:none;border-radius:0;
+      box-shadow:inset 1px 1px 0 #dfdfdf,inset -1px -1px 0 #808080;
+      text-shadow:none;font-weight:400;transition:none;opacity:1;
+    }
+    html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):hover,
+    html[data-theme="windows95"] body .global-tab:hover {opacity:1;filter:none;}
+    html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):active,
+    html[data-theme="windows95"] body .global-tab:active {
+      border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px 0 #000;
+      transform:translateY(1px);
+    }
+    html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):focus-visible {
+      outline:1px dotted #000;outline-offset:-5px;
+    }
+    html[data-theme="windows95"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):disabled {
+      color:#808080;text-shadow:1px 1px #fff;cursor:not-allowed;transform:none;
+      border-color:#fff #000 #000 #fff;box-shadow:var(--w95-raised);
+    }
+    html[data-theme="windows95"] :is(.btn-delete,.danger-button,.table-delete-btn) {--w95-button-color:#800000;}
+    html[data-theme="windows95"] body :is(#mode-toggle,.mobile-section-nav button)[aria-pressed="true"]:not(.accordion-toggle):not(.dictionary-term) {
+      background:#dfdfdf;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #000;
+    }
+    html[data-theme="windows95"] body :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea,#manual-search-input,#storage-key-select) {
+      background:#fff;color:#000;border:1px solid;border-color:#808080 #fff #fff #808080;
+      border-radius:0;box-shadow:var(--w95-sunken);caret-color:#000;
+    }
+    html[data-theme="windows95"] input::placeholder {color:#777;}
+    html[data-theme="windows95"] :is(input[type="radio"],input[type="checkbox"]) {accent-color:#000080;}
+
+    /* The app toolbar and blue captions reuse the existing functional controls. */
+    html[data-theme="windows95"] .app-header {
+      min-height:68px;padding:7px 12px;gap:12px;background:#c0c0c0;
+      border-bottom:2px solid #808080;box-shadow:inset 0 1px #fff;
+    }
+    html[data-theme="windows95"] .app-brand {gap:8px;padding:5px 8px;background:#000080;color:white;}
+    html[data-theme="windows95"] .brand-symbol {
+      width:30px;height:30px;flex-basis:30px;background:#c0c0c0;color:#000080;
+      border:1px solid;border-color:#fff #000 #000 #fff;border-radius:0;box-shadow:var(--w95-raised);
+    }
+    html[data-theme="windows95"] .brand-symbol svg {width:20px;height:20px;}
+    html[data-theme="windows95"] .brand-title {color:#fff;font-size:.93rem;font-weight:700;}
+    html[data-theme="windows95"] .brand-subtitle {color:#ddd;font-size:.65rem;}
+    html[data-theme="windows95"] .version-badge {background:#c0c0c0;color:#000;border:0;border-radius:0;font-weight:400;}
+    html[data-theme="windows95"] .app-header > .manual-search {margin:0 12px;}
+    html[data-theme="windows95"] #manual-search-input {padding:8px 10px;}
+    html[data-theme="windows95"] #manual-search-count {
+      padding:2px 6px;background:#c0c0c0;color:#333;border:1px solid;
+      border-color:#808080 #fff #fff #808080;font-size:.72rem;min-height:20px;
+    }
+    html[data-theme="windows95"] .main-layout,
+    html[data-theme="windows95"] body.edit-mode .main-layout {padding:18px 18px 22px;gap:18px;}
+    html[data-theme="windows95"] :is(.global-manual,.accordion-container,#dictionary-panel) {
+      background:#c0c0c0;border:2px solid;border-color:#fff #000 #000 #fff;border-radius:0;
+      box-shadow:var(--w95-raised);
+    }
+    html[data-theme="windows95"] .global-manual {padding:4px 10px 10px;}
+    html[data-theme="windows95"] .manual-title-row {margin:0 -6px 12px;}
+    html[data-theme="windows95"] :is(#manual-name,#manual-name-secondary) {
+      padding:5px 8px;background:#000080;color:#fff;font-size:.95rem;line-height:1.5;
+      font-weight:700;border:1px solid #000080;border-radius:0;
+    }
+    html[data-theme="windows95"] :is(#manual-name,#manual-name-secondary)[contenteditable="true"] {background:#000080;color:#fff;border:1px dotted #fff;}
+    html[data-theme="windows95"] .global-tabs {gap:3px;min-height:30px;margin-bottom:8px;padding:0 0 5px;border-color:#808080;}
+    html[data-theme="windows95"] body .global-tab {padding:6px 10px;}
+    html[data-theme="windows95"] body .global-tab.active {
+      background:#dfdfdf;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #808080;
+      font-weight:700;
+    }
+    html[data-theme="windows95"] body .global-tab-close {padding:0;line-height:12px;font-size:12px;}
+    html[data-theme="windows95"] :is(#global-content,#global-content-secondary,pre) {
+      background:#fff;color:#000;border:1px solid;border-color:#808080 #fff #fff #808080;
+      border-radius:0;box-shadow:var(--w95-sunken);line-height:1.8;
+    }
+    html[data-theme="windows95"] body.edit-mode :is(#global-content,#global-content-secondary,pre[contenteditable="true"]) {background:#ffffe1;border-color:#808080 #fff #fff #808080;}
+    html[data-theme="windows95"] .accordion-item {border-color:#808080;}
+    html[data-theme="windows95"] .accordion-header {
+      background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #808080 #808080 #fff;
+      border-radius:0;box-shadow:var(--w95-raised);font-weight:400;transition:none;
+    }
+    html[data-theme="windows95"] .accordion-header:hover {background:#d4d0c8;}
+    html[data-theme="windows95"] .accordion-header.active {background:#000080;color:#fff;--w95-focus:#fff;}
+    html[data-theme="windows95"] .accordion-header.active:hover {background:#000080;}
+    html[data-theme="windows95"] .accordion-header::after {
+      content:'+';width:11px;height:11px;border:1px solid #808080;background:#fff;color:#000;
+      font:11px/9px Tahoma,sans-serif;text-align:center;transform:none;
+    }
+    html[data-theme="windows95"] .accordion-header.active::after {content:'−';transform:none;}
+    html[data-theme="windows95"] .accordion-header:has(> .accordion-toggle:active) {box-shadow:inset 1px 1px #808080;}
+    html[data-theme="windows95"] :is(.accordion-toggle,.accordion-toggle:hover,.accordion-toggle:active) {
+      padding:0;border:0;border-image:none;border-radius:0;background:transparent;color:inherit;
+      box-shadow:none;transform:none;font:inherit;
+    }
+    html[data-theme="windows95"] .accordion-content {background:#c0c0c0;}
+    html[data-theme="windows95"] .accordion-level > .accordion-item {border-radius:0;}
+    html[data-theme="windows95"] .accordion-level {border-left-style:dotted;}
+    html[data-theme="windows95"] body.edit-mode .accordion-level {border-left-color:#808080;}
+    html[data-theme="windows95"] body.edit-mode .accordion-level > .accordion-item {border-color:#808080;background:#c0c0c0;}
+    html[data-theme="windows95"] .level-add-row {background:#c0c0c0;border-color:#808080;border-radius:0;}
+    html[data-theme="windows95"] .level-add-context {color:#333;}
+    html[data-theme="windows95"] .manual-table {background:#fff;color:#000;}
+    html[data-theme="windows95"] .manual-table td {border-color:#808080;}
+    html[data-theme="windows95"] .manual-table td[contenteditable="true"] {background:#ffffe1;}
+    html[data-theme="windows95"] .manual-table td.cell-selected {box-shadow:inset 0 0 0 2px #000080;}
+    html[data-theme="windows95"] mark.search-highlight {background:#ffff00;color:#000;border-radius:0;}
+    html[data-theme="windows95"] .accordion-header.search-current {box-shadow:inset 0 0 0 2px #ffff00;}
+    html[data-theme="windows95"] .reference-missing {color:#800000;}
+    html[data-theme="windows95"] a.manual-url {color:#0000ff;}
+    html[data-theme="windows95"] :is(.dictionary-term,.dictionary-term:hover,.dictionary-term:active) {
+      padding:0;border:0;border-image:none;background:transparent;color:#0000a0;
+      font:inherit;box-shadow:none;transform:none;
+    }
+    html[data-theme="windows95"] .dictionary-term:hover {background:#e0e0ff;}
+    html[data-theme="windows95"] #dictionary-panel {padding:6px 12px 12px;}
+    html[data-theme="windows95"] .dictionary-toolbar {padding-bottom:6px;border-bottom:1px solid #808080;}
+    html[data-theme="windows95"] #dictionary-title {padding:5px 8px;background:#000080;color:#fff;font-size:1rem;}
+    html[data-theme="windows95"] :is(.layout-resizer::before,#dictionary-resizer::after) {background:#c0c0c0;border-radius:0;box-shadow:1px 0 #fff,-1px 0 #808080;}
+
+    /* Control Panel-style groups and dialogs; native radios and checkboxes stay native. */
+    html[data-theme="windows95"] :is(#buttons-wrapper,.app-settings,.reference-autocomplete,.editor-context-menu,.markdown-selection-menu,.backup-import-dialog) {
+      padding:4px;background:#c0c0c0;color:#000;border:2px solid;
+      border-color:#fff #000 #000 #fff;border-radius:0;box-shadow:var(--w95-raised);
+    }
+    html[data-theme="windows95"] #buttons-wrapper {padding:8px;}
+    html[data-theme="windows95"] .app-settings::backdrop {background:#0005;}
+    html[data-theme="windows95"] .settings-header,
+    html[data-theme="windows95"] .backup-import-header {padding:5px 6px;background:#000080;color:#fff;border:0;}
+    html[data-theme="windows95"] .settings-header h2,
+    html[data-theme="windows95"] .backup-import-header h3 {color:#fff;font-size:.95rem;font-weight:700;}
+    html[data-theme="windows95"] .settings-header button {font:bold 15px/18px Tahoma,sans-serif;padding:0 5px;}
+    html[data-theme="windows95"] .settings-body {padding:18px;}
+    html[data-theme="windows95"] .settings-body h3 {color:#000;font-size:.85rem;}
+    html[data-theme="windows95"] :is(.settings-field,.settings-option,.storage-panel) {
+      background:#c0c0c0;border:1px solid #808080;border-radius:0;box-shadow:1px 1px 0 #fff;
+    }
+    html[data-theme="windows95"] .theme-options .theme-option {background:transparent;border:1px solid transparent;border-radius:0;padding:6px;}
+    html[data-theme="windows95"] .theme-option:has(input:checked) {border-color:#808080;background:#dfdfdf;}
+    html[data-theme="windows95"] :is(.theme-code,.settings-option-description,.storage-panel label,#active-storage-key,.editor-context-menu-title) {color:#444;}
+    html[data-theme="windows95"] .theme-font-license pre {max-height:200px;overflow:auto;}
+    html[data-theme="windows95"] .reference-autocomplete button.active {--w95-button-bg:#000080;--w95-button-color:#fff;}
+    html[data-theme="windows95"] .backup-import-controls,
+    html[data-theme="windows95"] .backup-import-footer {background:#c0c0c0;border-color:#808080;}
+    html[data-theme="windows95"] :is(.color-blue) {--w95-button-color:#000080;}
+    html[data-theme="windows95"] :is(.color-red) {--w95-button-color:#800000;}
+    html[data-theme="windows95"] :is(.color-green) {--w95-button-color:#006000;}
+    html[data-theme="windows95"] :is(.global-manual,.content-area,#dictionary-body,.settings-body) {scrollbar-color:#c0c0c0 #dfdfdf;}
+
+    @media(max-width:1024px) {
+      html[data-theme="windows95"] body .app-brand {padding:0;background:transparent;}
+      html[data-theme="windows95"] body #manual-search-count {min-height:1.3em;}
+      html[data-theme="windows95"] body .global-manual {padding-top:5px;}
+    }
+  }
+
+  /* City Dawn: cool daylight, graphite chrome and restrained steel-blue accents.
+     Screen-only, CSS-only. Shared behavior, pane sizing and motion stay common. */
+  @media screen {
+    html[data-theme="cityDawn"] {
+      --canvas:#e9edf2;--surface:#f9fbfd;--ink:#243241;--muted:#596a7d;
+      --line:#cbd4de;--accent:#365f85;--accent-soft:#e6edf5;--radius:4px;
+      --shadow:none;color-scheme:light;
+      --city-control-bg:#f4f7fa;--city-control-ink:#334b62;
+      --city-control-line:#a6b5c5;--city-control-hover:#e7edf4;
+      --city-control-pressed:#dbe4ee;
+    }
+    html[data-theme="cityDawn"] body {
+      background:#e9edf2;color:var(--ink);
+      font-family:"Segoe UI","Malgun Gothic",sans-serif;
+    }
+    html[data-theme="cityDawn"] ::selection {background:#c9daeb;color:#162d43;}
+    html[data-theme="cityDawn"] strong {color:#294c6b;}
+    html[data-theme="cityDawn"] em {color:#526779;}
+    html[data-theme="cityDawn"] :is(h2,h3,.brand-title,.accordion-header) {letter-spacing:-.015em;}
+    html[data-theme="cityDawn"] :is(button,input,select,textarea,[tabindex],[contenteditable="true"]):focus-visible {
+      outline:2px solid #4e7da6;outline-offset:2px;
+    }
+
+    /* Flat controls: state changes are colors, with no scaling or bevels. */
+    html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term),
+    html[data-theme="cityDawn"] .global-tab {
+      border:1px solid var(--city-control-line);border-image:none;border-radius:3px;
+      background:var(--city-control-bg);color:var(--city-control-ink);box-shadow:none;
+      font-weight:550;text-shadow:none;opacity:1;
+      transition:background-color var(--motion-duration),border-color var(--motion-duration),color var(--motion-duration);
+    }
+    html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):hover,
+    html[data-theme="cityDawn"] .global-tab:hover {background:var(--city-control-hover);opacity:1;}
+    html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):active,
+    html[data-theme="cityDawn"] .global-tab:active {background:var(--city-control-pressed);transform:none;box-shadow:none;}
+    html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):disabled {
+      background:#edf0f4;color:#788596;border-color:#c8d0da;cursor:not-allowed;transform:none;
+    }
+    html[data-theme="cityDawn"] :is(.btn-delete,.danger-button,.table-delete-btn) {--city-control-ink:#93474e;}
+    html[data-theme="cityDawn"] body :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea,#manual-search-input,#storage-key-select) {
+      border:1px solid #a6b5c5;border-radius:3px;background:#fff;color:#243241;box-shadow:none;caret-color:#365f85;
+    }
+    html[data-theme="cityDawn"] input::placeholder {color:#65778a;}
+    html[data-theme="cityDawn"] :is(input[type="radio"],input[type="checkbox"]) {accent-color:#365f85;}
+
+    /* A continuous graphite toolbar anchors the lighter document surfaces. */
+    html[data-theme="cityDawn"] .app-header {
+      background:#202d3a;color:#edf3f9;border-bottom:1px solid #496078;box-shadow:none;
+      --city-control-bg:#2b3b4c;--city-control-ink:#e7eef6;
+      --city-control-line:#63768a;--city-control-hover:#374b60;--city-control-pressed:#1b2836;
+    }
+    html[data-theme="cityDawn"] .brand-symbol {background:#2b4055;color:#d6e4f2;border:1px solid #657f99;border-radius:3px;}
+    html[data-theme="cityDawn"] .brand-title {color:#f0f5fb;font-weight:600;}
+    html[data-theme="cityDawn"] .brand-subtitle {color:#becbd8;letter-spacing:.06em;}
+    html[data-theme="cityDawn"] .version-badge {background:#2b3b4c;color:#d0dce8;border:1px solid #63768a;border-radius:2px;}
+    html[data-theme="cityDawn"] .app-header #manual-search-input {background:#182431;color:#edf3f9;border-color:#63768a;border-radius:3px;}
+    html[data-theme="cityDawn"] .app-header #manual-search-input::placeholder {color:#b9c7d5;}
+    html[data-theme="cityDawn"] #manual-search-count {color:#becbd8;}
+    html[data-theme="cityDawn"] #mode-toggle {
+      --city-control-bg:#416686;--city-control-line:#839db5;--city-control-hover:#4e779b;--city-control-pressed:#345572;
+    }
+    html[data-theme="cityDawn"] #mode-toggle[aria-pressed="true"] {
+      --city-control-bg:#d3e1ef;--city-control-ink:#223e57;--city-control-hover:#e0ebf5;--city-control-pressed:#bdd1e4;
+    }
+    /* Management menus sit outside the dark-toolbar palette. */
+    html[data-theme="cityDawn"] #buttons-wrapper {
+      --city-control-bg:#f4f7fa;--city-control-ink:#334b62;
+      --city-control-line:#a6b5c5;--city-control-hover:#e7edf4;--city-control-pressed:#dbe4ee;
+    }
+    html[data-theme="cityDawn"] :is(.global-manual,.accordion-container,#dictionary-panel) {
+      background:#f9fbfd;border:1px solid #cbd4de;border-radius:4px;box-shadow:none;
+    }
+    html[data-theme="cityDawn"] .manual-title-row {padding-bottom:14px;border-bottom:1px solid #cbd4de;}
+    html[data-theme="cityDawn"] :is(#manual-name,#manual-name-secondary) {color:#26394b;font-weight:600;border-radius:3px;font-size:1.25rem;letter-spacing:-.035em;}
+    html[data-theme="cityDawn"] .global-tabs {border-color:#cbd4de;gap:5px;}
+    html[data-theme="cityDawn"] .global-tab {background:transparent;border-color:transparent;color:#596a7d;border-radius:3px;}
+    html[data-theme="cityDawn"] .global-tab.active {background:#e6edf5;color:#294c6b;border-color:#b6c7d8;}
+    html[data-theme="cityDawn"] :is(#global-content,#global-content-secondary,pre) {
+      background:#fff;color:#243241;border:1px solid #cbd4de;border-radius:3px;box-shadow:none;line-height:1.85;
+    }
+    html[data-theme="cityDawn"] :is(#manual-name,#manual-name-secondary)[contenteditable="true"],
+    html[data-theme="cityDawn"] body.edit-mode :is(#global-content,#global-content-secondary,pre[contenteditable="true"]) {
+      background:#f0f5fa;border-color:#8ea9c2;
+    }
+    html[data-theme="cityDawn"] .accordion-item {border-color:#d5dde6;}
+    html[data-theme="cityDawn"] .accordion-header {
+      background:#f9fbfd;color:#34495d;border-left:3px solid #b4c1cf;
+      font-weight:550;box-shadow:none;
+    }
+    html[data-theme="cityDawn"] .accordion-header:hover {background:#edf2f7;}
+    html[data-theme="cityDawn"] .accordion-header.active {background:#e6edf5;color:#233f59;border-left-color:#365f85;}
+    html[data-theme="cityDawn"] .accordion-header::after {border-color:#617b94;}
+    html[data-theme="cityDawn"] :is(.accordion-toggle,.accordion-toggle:hover,.accordion-toggle:active) {
+      background:transparent;color:inherit;border:0;border-radius:0;box-shadow:none;transform:none;font:inherit;
+    }
+    html[data-theme="cityDawn"] .accordion-content {background:#edf1f5;}
+    html[data-theme="cityDawn"] .accordion-level > .accordion-item {border-radius:0;}
+    html[data-theme="cityDawn"] .accordion-level > .accordion-item:first-child {border-top-left-radius:3px;border-top-right-radius:3px;}
+    html[data-theme="cityDawn"] .accordion-level > .accordion-item:last-child {border-bottom-left-radius:3px;border-bottom-right-radius:3px;}
+    html[data-theme="cityDawn"] body.edit-mode .accordion-level {border-left-color:#b0c1d2;}
+    html[data-theme="cityDawn"] body.edit-mode .accordion-level > .accordion-item {background:#fff;border-color:#c4d0dd;}
+    html[data-theme="cityDawn"] .level-add-row {background:#e6edf5;border-color:#b6c7d8;}
+    html[data-theme="cityDawn"] .level-add-context {color:#506981;}
+    html[data-theme="cityDawn"] .manual-table {background:#fff;color:#243241;}
+    html[data-theme="cityDawn"] .manual-table td {border-color:#b9c6d4;}
+    html[data-theme="cityDawn"] .manual-table td[contenteditable="true"] {background:#f0f5fa;}
+    html[data-theme="cityDawn"] .manual-table td.cell-selected {box-shadow:inset 0 0 0 2px #365f85;}
+    html[data-theme="cityDawn"] mark.search-highlight {background:#d4e4f5;color:#173b5e;border-bottom:1px solid #688dad;border-radius:0;}
+    html[data-theme="cityDawn"] .accordion-header.search-current {background:#dae7f3;box-shadow:inset 0 0 0 2px #688dad;}
+    html[data-theme="cityDawn"] .reference-missing {color:#93474e;}
+    html[data-theme="cityDawn"] :is(a.manual-url,.dictionary-term) {color:#365f85;}
+    html[data-theme="cityDawn"] :is(.dictionary-term,.dictionary-term:hover,.dictionary-term:active) {
+      background:transparent;border:0;border-radius:0;padding:0;font:inherit;box-shadow:none;transform:none;
+    }
+    html[data-theme="cityDawn"] .dictionary-term:hover {background:#e6edf5;outline-color:#688dad;}
+    html[data-theme="cityDawn"] .dictionary-toolbar {padding-bottom:12px;border-bottom:1px solid #cbd4de;}
+    html[data-theme="cityDawn"] #dictionary-title {color:#26394b;font-weight:600;letter-spacing:-.025em;}
+    html[data-theme="cityDawn"] :is(.layout-resizer::before,#dictionary-resizer::after) {background:#a6b8ca;border-radius:1px;}
+    html[data-theme="cityDawn"] :is(.layout-resizer:hover::before,.layout-resizer:focus-visible::before,#dictionary-resizer:hover::after) {background:#365f85;}
+
+    html[data-theme="cityDawn"] :is(#buttons-wrapper,.app-settings,.reference-autocomplete,.editor-context-menu,.markdown-selection-menu,.backup-import-dialog) {
+      background:#f9fbfd;color:#243241;border:1px solid #aebdcd;border-radius:4px;box-shadow:0 8px 24px #182b4014;
+    }
+    html[data-theme="cityDawn"] .app-settings::backdrop {background:#182b4066;}
+    html[data-theme="cityDawn"] .settings-header {background:#edf2f7;color:#26394b;border-bottom:1px solid #cbd4de;}
+    html[data-theme="cityDawn"] .settings-header h2 {font-weight:600;letter-spacing:-.025em;}
+    html[data-theme="cityDawn"] .settings-body h3 {color:#536a80;font-weight:600;}
+    html[data-theme="cityDawn"] :is(.settings-field,.settings-option,.storage-panel) {background:#f9fbfd;border:1px solid #cbd4de;border-radius:3px;}
+    html[data-theme="cityDawn"] .theme-options .theme-option {border-radius:3px;}
+    html[data-theme="cityDawn"] .theme-option:has(input:checked) {background:#e6edf5;border-color:#8ea9c2;}
+    html[data-theme="cityDawn"] :is(.theme-code,.settings-option-description,.storage-panel label,#active-storage-key,.editor-context-menu-title) {color:#596a7d;}
+    html[data-theme="cityDawn"] .theme-font-license pre {max-height:200px;overflow:auto;}
+    html[data-theme="cityDawn"] .reference-autocomplete button.active {--city-control-bg:#dbe7f2;--city-control-ink:#233f59;}
+    html[data-theme="cityDawn"] :is(.backup-import-controls,.backup-import-footer) {background:#edf2f7;border-color:#cbd4de;}
+    html[data-theme="cityDawn"] .backup-import-header {border-color:#cbd4de;}
+    html[data-theme="cityDawn"] :is(.backup-import-header h3,.backup-import-controls label,.backup-import-tree label) {color:#34495d;}
+    html[data-theme="cityDawn"] .color-blue {--city-control-bg:#e3edf8;--city-control-ink:#284f79;}
+    html[data-theme="cityDawn"] .color-red {--city-control-bg:#f5e6e8;--city-control-ink:#93474e;}
+    html[data-theme="cityDawn"] .color-green {--city-control-bg:#e3eee9;--city-control-ink:#326653;}
+    html[data-theme="cityDawn"] :is(.global-manual,.content-area,#dictionary-body,.settings-body) {scrollbar-color:#aab8c7 #edf1f5;}
+
+    @media(max-width:1024px) {
+      html[data-theme="cityDawn"] body .app-brand {gap:0;}
+      html[data-theme="cityDawn"] body .mobile-section-nav button[aria-pressed="true"] {--city-control-bg:#d3e1ef;--city-control-ink:#223e57;}
+      html[data-theme="cityDawn"] .manual-title-row {padding-bottom:8px;}
+    }
+  }
+
   /* Mobile workspace owns compact chrome and one-section layout, after every theme. */
   .mobile-section-nav,.mobile-search-toggle,.mobile-section-status {display:none;}
   @media screen and (max-width:1024px) {
@@ -1004,7 +1510,7 @@
 <header class="app-header">
   <div class="app-brand">
     <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4.5h6a3 3 0 0 1 3 3v13a4 4 0 0 0-4-3H4z"/><path d="M13 7.5a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 3"/><path d="M7 8h3M7 11h3"/></svg></span>
-    <div><span class="pixelbeat-wordmark" aria-hidden="true"><span>PIXEL</span><span>BEAT</span></span><div class="brand-title">통합 지식 체계 <span class="version-badge">v4.7</span></div><div class="brand-subtitle">필요한 지식을, 명확하게.</div></div>
+    <div><span class="pixelbeat-wordmark" aria-hidden="true"><span>PIXEL</span><span>BEAT</span></span><div class="brand-title">통합 지식 체계 <span class="version-badge">v4.8</span></div><div class="brand-subtitle">필요한 지식을, 명확하게.</div></div>
   </div>
   <nav class="mobile-section-nav" aria-label="모바일 섹션 전환">
     <button id="mobile-section-1" type="button" aria-pressed="true">1</button>
@@ -1073,6 +1579,9 @@
         <label class="theme-option"><input type="radio" name="manual-theme" value="pixel"><span class="theme-name">픽셀비트</span><small class="theme-code">pixel</small></label>
         <label class="theme-option"><input type="radio" name="manual-theme" value="boringAndCliche"><span class="theme-name">관공서</span><small class="theme-code">boringAndCliche</small></label>
         <label class="theme-option"><input type="radio" name="manual-theme" value="matrix"><span class="theme-name">매트릭스</span><small class="theme-code">matrix</small></label>
+        <label class="theme-option"><input type="radio" name="manual-theme" value="minecraft"><span class="theme-name">마인크래프트</span><small class="theme-code">minecraft</small></label>
+        <label class="theme-option"><input type="radio" name="manual-theme" value="windows95"><span class="theme-name">윈도우 95</span><small class="theme-code">windows95</small></label>
+        <label class="theme-option"><input type="radio" name="manual-theme" value="cityDawn"><span class="theme-name">도시의 새벽</span><small class="theme-code">cityDawn</small></label>
       </fieldset>
       <details class="theme-font-license">
         <summary>픽셀비트 글꼴 정보 및 라이선스</summary>
@@ -2345,7 +2854,7 @@ function installDefaultGuideExamples() {
 }
 
 // ===== js/29-theme.js =====
-const MANUAL_THEMES = Object.freeze([{"id":"modern","label":"기본","aliases":["default"],"motionLockReason":""},{"id":"oldAndFaithful","label":"클래식","aliases":[],"motionLockReason":""},{"id":"pixel","label":"픽셀비트","aliases":["pixelbeat"],"motionLockReason":""},{"id":"boringAndCliche","label":"관공서","aliases":[],"motionLockReason":"관공서 테마에서 애니메이션은 사치입니다."},{"id":"matrix","label":"매트릭스","aliases":[],"motionLockReason":""}].map(theme=>Object.freeze({...theme,aliases:Object.freeze(theme.aliases)})));
+const MANUAL_THEMES = Object.freeze([{"id":"modern","label":"기본","aliases":["default"],"motionLockReason":""},{"id":"oldAndFaithful","label":"클래식","aliases":[],"motionLockReason":""},{"id":"pixel","label":"픽셀비트","aliases":["pixelbeat"],"motionLockReason":""},{"id":"boringAndCliche","label":"관공서","aliases":[],"motionLockReason":"관공서 테마에서 애니메이션은 사치입니다."},{"id":"matrix","label":"매트릭스","aliases":[],"motionLockReason":""},{"id":"minecraft","label":"마인크래프트","aliases":[],"motionLockReason":""},{"id":"windows95","label":"윈도우 95","aliases":[],"motionLockReason":""},{"id":"cityDawn","label":"도시의 새벽","aliases":[],"motionLockReason":""}].map(theme=>Object.freeze({...theme,aliases:Object.freeze(theme.aliases)})));
 // MANUAL_THEMES is generated from src/themes/catalog.json by build.js.
 // Themes are browser display preferences; manual data/backup formats are untouched.
 const MANUAL_THEME_KEY = 'universalManual.theme';

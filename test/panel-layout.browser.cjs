@@ -109,7 +109,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     assert.equal(await globalRight.locator('[data-global-editor]').textContent(),'두 번째 전역 탭 내용');
     await globalRight.locator('[data-global-editor]').fill('오른쪽에서 공유 내용 수정');
     assert.equal(await globalLeft.locator('[data-global-editor]').textContent(),'오른쪽에서 공유 내용 수정');
-    for (const theme of ['modern','oldAndFaithful','boringAndCliche','matrix','pixel']) {
+    for (const theme of require('../lib/theme-catalog').loadThemeCatalog(path.join(__dirname,'../src')).map(theme=>theme.id)) {
       await page.getByRole('button',{name:'메뉴얼 관리 메뉴',exact:true}).click();
       await page.getByRole('button',{name:'설정',exact:true}).click();
       await page.locator('#settings-theme input[value="'+theme+'"]').check();

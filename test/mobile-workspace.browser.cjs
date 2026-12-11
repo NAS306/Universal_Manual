@@ -40,7 +40,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       if (fs.existsSync(target)) fs.copyFileSync(target,path.resolve(__dirname,'..',name+'_BU.png'));
       await page.screenshot({path:target});
     };
-    for (const theme of ['modern','oldAndFaithful','boringAndCliche','matrix','pixel']) {
+    for (const theme of require('../lib/theme-catalog').loadThemeCatalog(path.join(__dirname,'../src')).map(theme=>theme.id)) {
       await openSettings();
       await page.locator('#settings-theme input[value="'+theme+'"]').check();
       await page.getByRole('button',{name:'설정 닫기',exact:true}).click();
@@ -143,6 +143,6 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
     assert.equal(await page.locator('#settings-panel-layout').inputValue(),'global-body');
     assert.equal(await page.locator('#mobile-search-toggle').isVisible(),false);
     assert.deepEqual(errors,[],'browser runtime errors');
-    console.log('PASS: compact five-theme header, six mobile layouts, native multi-touch navigation, gesture exclusions, preserved scroll/editing, search reveal, desktop restoration, offline execution');
+    console.log('PASS: compact all-theme header, six mobile layouts, native multi-touch navigation, gesture exclusions, preserved scroll/editing, search reveal, desktop restoration, offline execution');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

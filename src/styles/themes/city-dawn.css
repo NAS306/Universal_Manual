@@ -1,0 +1,147 @@
+/* City Dawn: cool daylight, graphite chrome and restrained steel-blue accents.
+   Screen-only, CSS-only. Shared behavior, pane sizing and motion stay common. */
+@media screen {
+  html[data-theme="cityDawn"] {
+    --canvas:#e9edf2;--surface:#f9fbfd;--ink:#243241;--muted:#596a7d;
+    --line:#cbd4de;--accent:#365f85;--accent-soft:#e6edf5;--radius:4px;
+    --shadow:none;color-scheme:light;
+    --city-control-bg:#f4f7fa;--city-control-ink:#334b62;
+    --city-control-line:#a6b5c5;--city-control-hover:#e7edf4;
+    --city-control-pressed:#dbe4ee;
+  }
+  html[data-theme="cityDawn"] body {
+    background:#e9edf2;color:var(--ink);
+    font-family:"Segoe UI","Malgun Gothic",sans-serif;
+  }
+  html[data-theme="cityDawn"] ::selection {background:#c9daeb;color:#162d43;}
+  html[data-theme="cityDawn"] strong {color:#294c6b;}
+  html[data-theme="cityDawn"] em {color:#526779;}
+  html[data-theme="cityDawn"] :is(h2,h3,.brand-title,.accordion-header) {letter-spacing:-.015em;}
+  html[data-theme="cityDawn"] :is(button,input,select,textarea,[tabindex],[contenteditable="true"]):focus-visible {
+    outline:2px solid #4e7da6;outline-offset:2px;
+  }
+
+  /* Flat controls: state changes are colors, with no scaling or bevels. */
+  html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term),
+  html[data-theme="cityDawn"] .global-tab {
+    border:1px solid var(--city-control-line);border-image:none;border-radius:3px;
+    background:var(--city-control-bg);color:var(--city-control-ink);box-shadow:none;
+    font-weight:550;text-shadow:none;opacity:1;
+    transition:background-color var(--motion-duration),border-color var(--motion-duration),color var(--motion-duration);
+  }
+  html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):hover,
+  html[data-theme="cityDawn"] .global-tab:hover {background:var(--city-control-hover);opacity:1;}
+  html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):active,
+  html[data-theme="cityDawn"] .global-tab:active {background:var(--city-control-pressed);transform:none;box-shadow:none;}
+  html[data-theme="cityDawn"] body :is(button,#menu-toggle):not(.accordion-toggle):not(.dictionary-term):disabled {
+    background:#edf0f4;color:#788596;border-color:#c8d0da;cursor:not-allowed;transform:none;
+  }
+  html[data-theme="cityDawn"] :is(.btn-delete,.danger-button,.table-delete-btn) {--city-control-ink:#93474e;}
+  html[data-theme="cityDawn"] body :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea,#manual-search-input,#storage-key-select) {
+    border:1px solid #a6b5c5;border-radius:3px;background:#fff;color:#243241;box-shadow:none;caret-color:#365f85;
+  }
+  html[data-theme="cityDawn"] input::placeholder {color:#65778a;}
+  html[data-theme="cityDawn"] :is(input[type="radio"],input[type="checkbox"]) {accent-color:#365f85;}
+
+  /* A continuous graphite toolbar anchors the lighter document surfaces. */
+  html[data-theme="cityDawn"] .app-header {
+    background:#202d3a;color:#edf3f9;border-bottom:1px solid #496078;box-shadow:none;
+    --city-control-bg:#2b3b4c;--city-control-ink:#e7eef6;
+    --city-control-line:#63768a;--city-control-hover:#374b60;--city-control-pressed:#1b2836;
+  }
+  html[data-theme="cityDawn"] .brand-symbol {background:#2b4055;color:#d6e4f2;border:1px solid #657f99;border-radius:3px;}
+  html[data-theme="cityDawn"] .brand-title {color:#f0f5fb;font-weight:600;}
+  html[data-theme="cityDawn"] .brand-subtitle {color:#becbd8;letter-spacing:.06em;}
+  html[data-theme="cityDawn"] .version-badge {background:#2b3b4c;color:#d0dce8;border:1px solid #63768a;border-radius:2px;}
+  html[data-theme="cityDawn"] .app-header #manual-search-input {background:#182431;color:#edf3f9;border-color:#63768a;border-radius:3px;}
+  html[data-theme="cityDawn"] .app-header #manual-search-input::placeholder {color:#b9c7d5;}
+  html[data-theme="cityDawn"] #manual-search-count {color:#becbd8;}
+  html[data-theme="cityDawn"] #mode-toggle {
+    --city-control-bg:#416686;--city-control-line:#839db5;--city-control-hover:#4e779b;--city-control-pressed:#345572;
+  }
+  html[data-theme="cityDawn"] #mode-toggle[aria-pressed="true"] {
+    --city-control-bg:#d3e1ef;--city-control-ink:#223e57;--city-control-hover:#e0ebf5;--city-control-pressed:#bdd1e4;
+  }
+  /* Management menus sit outside the dark-toolbar palette. */
+  html[data-theme="cityDawn"] #buttons-wrapper {
+    --city-control-bg:#f4f7fa;--city-control-ink:#334b62;
+    --city-control-line:#a6b5c5;--city-control-hover:#e7edf4;--city-control-pressed:#dbe4ee;
+  }
+  html[data-theme="cityDawn"] :is(.global-manual,.accordion-container,#dictionary-panel) {
+    background:#f9fbfd;border:1px solid #cbd4de;border-radius:4px;box-shadow:none;
+  }
+  html[data-theme="cityDawn"] .manual-title-row {padding-bottom:14px;border-bottom:1px solid #cbd4de;}
+  html[data-theme="cityDawn"] :is(#manual-name,#manual-name-secondary) {color:#26394b;font-weight:600;border-radius:3px;font-size:1.25rem;letter-spacing:-.035em;}
+  html[data-theme="cityDawn"] .global-tabs {border-color:#cbd4de;gap:5px;}
+  html[data-theme="cityDawn"] .global-tab {background:transparent;border-color:transparent;color:#596a7d;border-radius:3px;}
+  html[data-theme="cityDawn"] .global-tab.active {background:#e6edf5;color:#294c6b;border-color:#b6c7d8;}
+  html[data-theme="cityDawn"] :is(#global-content,#global-content-secondary,pre) {
+    background:#fff;color:#243241;border:1px solid #cbd4de;border-radius:3px;box-shadow:none;line-height:1.85;
+  }
+  html[data-theme="cityDawn"] :is(#manual-name,#manual-name-secondary)[contenteditable="true"],
+  html[data-theme="cityDawn"] body.edit-mode :is(#global-content,#global-content-secondary,pre[contenteditable="true"]) {
+    background:#f0f5fa;border-color:#8ea9c2;
+  }
+  html[data-theme="cityDawn"] .accordion-item {border-color:#d5dde6;}
+  html[data-theme="cityDawn"] .accordion-header {
+    background:#f9fbfd;color:#34495d;border-left:3px solid #b4c1cf;
+    font-weight:550;box-shadow:none;
+  }
+  html[data-theme="cityDawn"] .accordion-header:hover {background:#edf2f7;}
+  html[data-theme="cityDawn"] .accordion-header.active {background:#e6edf5;color:#233f59;border-left-color:#365f85;}
+  html[data-theme="cityDawn"] .accordion-header::after {border-color:#617b94;}
+  html[data-theme="cityDawn"] :is(.accordion-toggle,.accordion-toggle:hover,.accordion-toggle:active) {
+    background:transparent;color:inherit;border:0;border-radius:0;box-shadow:none;transform:none;font:inherit;
+  }
+  html[data-theme="cityDawn"] .accordion-content {background:#edf1f5;}
+  html[data-theme="cityDawn"] .accordion-level > .accordion-item {border-radius:0;}
+  html[data-theme="cityDawn"] .accordion-level > .accordion-item:first-child {border-top-left-radius:3px;border-top-right-radius:3px;}
+  html[data-theme="cityDawn"] .accordion-level > .accordion-item:last-child {border-bottom-left-radius:3px;border-bottom-right-radius:3px;}
+  html[data-theme="cityDawn"] body.edit-mode .accordion-level {border-left-color:#b0c1d2;}
+  html[data-theme="cityDawn"] body.edit-mode .accordion-level > .accordion-item {background:#fff;border-color:#c4d0dd;}
+  html[data-theme="cityDawn"] .level-add-row {background:#e6edf5;border-color:#b6c7d8;}
+  html[data-theme="cityDawn"] .level-add-context {color:#506981;}
+  html[data-theme="cityDawn"] .manual-table {background:#fff;color:#243241;}
+  html[data-theme="cityDawn"] .manual-table td {border-color:#b9c6d4;}
+  html[data-theme="cityDawn"] .manual-table td[contenteditable="true"] {background:#f0f5fa;}
+  html[data-theme="cityDawn"] .manual-table td.cell-selected {box-shadow:inset 0 0 0 2px #365f85;}
+  html[data-theme="cityDawn"] mark.search-highlight {background:#d4e4f5;color:#173b5e;border-bottom:1px solid #688dad;border-radius:0;}
+  html[data-theme="cityDawn"] .accordion-header.search-current {background:#dae7f3;box-shadow:inset 0 0 0 2px #688dad;}
+  html[data-theme="cityDawn"] .reference-missing {color:#93474e;}
+  html[data-theme="cityDawn"] :is(a.manual-url,.dictionary-term) {color:#365f85;}
+  html[data-theme="cityDawn"] :is(.dictionary-term,.dictionary-term:hover,.dictionary-term:active) {
+    background:transparent;border:0;border-radius:0;padding:0;font:inherit;box-shadow:none;transform:none;
+  }
+  html[data-theme="cityDawn"] .dictionary-term:hover {background:#e6edf5;outline-color:#688dad;}
+  html[data-theme="cityDawn"] .dictionary-toolbar {padding-bottom:12px;border-bottom:1px solid #cbd4de;}
+  html[data-theme="cityDawn"] #dictionary-title {color:#26394b;font-weight:600;letter-spacing:-.025em;}
+  html[data-theme="cityDawn"] :is(.layout-resizer::before,#dictionary-resizer::after) {background:#a6b8ca;border-radius:1px;}
+  html[data-theme="cityDawn"] :is(.layout-resizer:hover::before,.layout-resizer:focus-visible::before,#dictionary-resizer:hover::after) {background:#365f85;}
+
+  html[data-theme="cityDawn"] :is(#buttons-wrapper,.app-settings,.reference-autocomplete,.editor-context-menu,.markdown-selection-menu,.backup-import-dialog) {
+    background:#f9fbfd;color:#243241;border:1px solid #aebdcd;border-radius:4px;box-shadow:0 8px 24px #182b4014;
+  }
+  html[data-theme="cityDawn"] .app-settings::backdrop {background:#182b4066;}
+  html[data-theme="cityDawn"] .settings-header {background:#edf2f7;color:#26394b;border-bottom:1px solid #cbd4de;}
+  html[data-theme="cityDawn"] .settings-header h2 {font-weight:600;letter-spacing:-.025em;}
+  html[data-theme="cityDawn"] .settings-body h3 {color:#536a80;font-weight:600;}
+  html[data-theme="cityDawn"] :is(.settings-field,.settings-option,.storage-panel) {background:#f9fbfd;border:1px solid #cbd4de;border-radius:3px;}
+  html[data-theme="cityDawn"] .theme-options .theme-option {border-radius:3px;}
+  html[data-theme="cityDawn"] .theme-option:has(input:checked) {background:#e6edf5;border-color:#8ea9c2;}
+  html[data-theme="cityDawn"] :is(.theme-code,.settings-option-description,.storage-panel label,#active-storage-key,.editor-context-menu-title) {color:#596a7d;}
+  html[data-theme="cityDawn"] .theme-font-license pre {max-height:200px;overflow:auto;}
+  html[data-theme="cityDawn"] .reference-autocomplete button.active {--city-control-bg:#dbe7f2;--city-control-ink:#233f59;}
+  html[data-theme="cityDawn"] :is(.backup-import-controls,.backup-import-footer) {background:#edf2f7;border-color:#cbd4de;}
+  html[data-theme="cityDawn"] .backup-import-header {border-color:#cbd4de;}
+  html[data-theme="cityDawn"] :is(.backup-import-header h3,.backup-import-controls label,.backup-import-tree label) {color:#34495d;}
+  html[data-theme="cityDawn"] .color-blue {--city-control-bg:#e3edf8;--city-control-ink:#284f79;}
+  html[data-theme="cityDawn"] .color-red {--city-control-bg:#f5e6e8;--city-control-ink:#93474e;}
+  html[data-theme="cityDawn"] .color-green {--city-control-bg:#e3eee9;--city-control-ink:#326653;}
+  html[data-theme="cityDawn"] :is(.global-manual,.content-area,#dictionary-body,.settings-body) {scrollbar-color:#aab8c7 #edf1f5;}
+
+  @media(max-width:1024px) {
+    html[data-theme="cityDawn"] body .app-brand {gap:0;}
+    html[data-theme="cityDawn"] body .mobile-section-nav button[aria-pressed="true"] {--city-control-bg:#d3e1ef;--city-control-ink:#223e57;}
+    html[data-theme="cityDawn"] .manual-title-row {padding-bottom:8px;}
+  }
+}

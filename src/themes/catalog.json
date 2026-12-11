@@ -41,5 +41,23 @@
       "styles/themes/matrix.css"
     ],
     "script": "themes/matrix.js"
+  },
+  {
+    "id": "minecraft",
+    "label": "마인크래프트",
+    "styles": [
+      "styles/themes/pixelbeat-font.css",
+      "styles/themes/minecraft.css"
+    ]
+  },
+  {
+    "id": "windows95",
+    "label": "윈도우 95",
+    "styles": ["styles/themes/windows95.css"]
+  },
+  {
+    "id": "cityDawn",
+    "label": "도시의 새벽",
+    "styles": ["styles/themes/city-dawn.css"]
   }
 ]

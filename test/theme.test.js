@@ -4,22 +4,22 @@ const catalog=require('../lib/theme-catalog').loadThemeCatalog(path.join(__dirna
 const metadata=catalog.map(theme=>({...theme,aliases:theme.aliases||[]}));
 const pixel=fs.readFileSync(path.join(__dirname,'../src/themes/pixel.js'),'utf8');
 function setup(){const s={MANUAL_THEMES:metadata,manualMotionEnabled:()=>true,syncManualMotionState:()=>s.syncManualThemeEffect()};vm.createContext(s);vm.runInContext(source+'\n'+pixel,s);return s;}
-test('theme accepts five canonical IDs, reads earlier preferences and falls back safely',()=>{
- const s=setup();for(const value of ['modern','oldAndFaithful','pixel','boringAndCliche','matrix'])assert.equal(s.normalizeManualTheme(value),value);
+test('theme accepts all catalog IDs, reads earlier preferences and falls back safely',()=>{
+ const s=setup();for(const value of catalog.map(theme=>theme.id))assert.equal(s.normalizeManualTheme(value),value);
  assert.equal(s.normalizeManualTheme('default'),'modern');assert.equal(s.normalizeManualTheme('pixelbeat'),'pixel');
  for(const value of [null,'','__proto__','other','oldandfaithful','boringandcliche'])assert.equal(s.normalizeManualTheme(value),'modern');
 });
 
 test('theme selection syncs radios and storage, restores the viewport and leaves manual data unchanged',()=>{
- const s=setup(),stored=new Map(),inputs=['modern','oldAndFaithful','pixel','boringAndCliche','matrix'].map(value=>({value,checked:false})),snapshot={anchor:'same block'};let restored,layoutSync=0;
+ const s=setup(),stored=new Map(),inputs=catalog.map(theme=>theme.id).map(value=>({value,checked:false})),snapshot={anchor:'same block'};let restored,layoutSync=0;
  s.manualData={menu:[{title:'業務',content:'기존 데이터'}]};const before=JSON.stringify(s.manualData);
  s.document={documentElement:{dataset:{}},querySelectorAll:()=>inputs};s.localStorage={setItem:(key,value)=>stored.set(key,value)};
  s.syncManualThemeEffect=()=>{};s.captureAccordionViewport=()=>snapshot;s.restoreAccordionViewport=value=>{restored=value;};s.syncLayoutResizerPosition=()=>layoutSync++;
- for(const value of ['modern','oldAndFaithful','pixel','boringAndCliche','matrix']){
+ for(const value of catalog.map(theme=>theme.id)){
   s.applyManualTheme(value,true);assert.equal(s.document.documentElement.dataset.theme,value);assert.equal(stored.get('universalManual.theme'),value);
   assert.deepEqual(inputs.filter(input=>input.checked).map(input=>input.value),[value]);assert.equal(restored,snapshot);assert.equal(JSON.stringify(s.manualData),before);
  }
- assert.equal(layoutSync,5);
+ assert.equal(layoutSync,catalog.length);
  s.applyManualTheme('pixelbeat');assert.equal(s.document.documentElement.dataset.theme,'pixel');assert.equal(inputs.find(input=>input.value==='pixel').checked,true);
 });
 
